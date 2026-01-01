@@ -19,6 +19,10 @@ app.use("/api/transactions", transactionsRoute)
 
 const PORT = process.env.PORT || 5001;
 
+app.get("/api/health", (req, res) => {
+  res.status(200).json({ status: "ok" })
+})
+
 initDB().then(() => {
   app.listen(PORT, () => {
     console.log("Server is up and running on PORT:", PORT);
